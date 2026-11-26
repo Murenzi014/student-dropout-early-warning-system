@@ -1,0 +1,119 @@
+{
+  "selection_rule": "Highest validation F1-score; ties prefer higher recall",
+  "validation_roc_auc": 0.9126361196845778,
+  "thresholds_evaluated": [
+    {
+      "threshold": 0.2,
+      "accuracy": 0.7005649717514124,
+      "dropout_precision": 0.5182481751824818,
+      "dropout_recall": 0.9383259911894273,
+      "dropout_f1": 0.6677115987460815,
+      "true_negatives": 283,
+      "false_positives": 198,
+      "false_negatives": 14,
+      "true_positives": 213
+    },
+    {
+      "threshold": 0.25,
+      "accuracy": 0.75,
+      "dropout_precision": 0.5683060109289617,
+      "dropout_recall": 0.9162995594713657,
+      "dropout_f1": 0.7015177065767285,
+      "true_negatives": 323,
+      "false_positives": 158,
+      "false_negatives": 19,
+      "true_positives": 208
+    },
+    {
+      "threshold": 0.3,
+      "accuracy": 0.7768361581920904,
+      "dropout_precision": 0.6029850746268657,
+      "dropout_recall": 0.8898678414096917,
+      "dropout_f1": 0.7188612099644128,
+      "true_negatives": 348,
+      "false_positives": 133,
+      "false_negatives": 25,
+      "true_positives": 202
+    },
+    {
+      "threshold": 0.35,
+      "accuracy": 0.7980225988700564,
+      "dropout_precision": 0.6363636363636364,
+      "dropout_recall": 0.8634361233480177,
+      "dropout_f1": 0.7327102803738318,
+      "true_negatives": 369,
+      "false_positives": 112,
+      "false_negatives": 31,
+      "true_positives": 196
+    },
+    {
+      "threshold": 0.4,
+      "accuracy": 0.8206214689265536,
+      "dropout_precision": 0.6748251748251748,
+      "dropout_recall": 0.8502202643171806,
+      "dropout_f1": 0.7524366471734892,
+      "true_negatives": 388,
+      "false_positives": 93,
+      "false_negatives": 34,
+      "true_positives": 193
+    },
+    {
+      "threshold": 0.45,
+      "accuracy": 0.8389830508474576,
+      "dropout_precision": 0.7132075471698113,
+      "dropout_recall": 0.8325991189427313,
+      "dropout_f1": 0.7682926829268293,
+      "true_negatives": 405,
+      "false_positives": 76,
+      "false_negatives": 38,
+      "true_positives": 189
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.846045197740113,
+      "dropout_precision": 0.743801652892562,
+      "dropout_recall": 0.7929515418502202,
+      "dropout_f1": 0.767590618336887,
+      "true_negatives": 419,
+      "false_positives": 62,
+      "false_negatives": 47,
+      "true_positives": 180
+    },
+    {
+      "threshold": 0.55,
+      "accuracy": 0.8516949152542372,
+      "dropout_precision": 0.7652173913043478,
+      "dropout_recall": 0.775330396475771,
+      "dropout_f1": 0.7702407002188184,
+      "true_negatives": 427,
+      "false_positives": 54,
+      "false_negatives": 51,
+      "true_positives": 176
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.846045197740113,
+      "dropout_precision": 0.7783018867924528,
+      "dropout_recall": 0.7268722466960352,
+      "dropout_f1": 0.7517084282460137,
+      "true_negatives": 434,
+      "false_positives": 47,
+      "false_negatives": 62,
+      "true_positives": 165
+    }
+  ],
+  "selected_threshold": 0.55,
+  "selected_validation_metrics": {
+    "threshold": 0.55,
+    "accuracy": 0.8516949152542372,
+    "dropout_precision": 0.7652173913043478,
+    "dropout_recall": 0.775330396475771,
+    "dropout_f1": 0.7702407002188184,
+    "true_negatives": 427,
+    "false_positives": 54,
+    "false_negatives": 51,
+    "true_positives": 176
+  },
+  "final_test_used_for_selection": false,
+  "note": "The reserved final test set was not used to choose the threshold. Evaluate the chosen threshold on it only after the threshold has been finalized."
+}

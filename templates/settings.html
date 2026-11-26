@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Settings{% endblock %}
+{% block page_title %}Settings{% endblock %}
+
+{% block content %}
+  <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 class="text-xl font-semibold text-slate-900">Application settings</h2>
+      <div class="mt-4 space-y-4 text-sm text-slate-600">
+        <form class="flex items-center gap-3" data-risk-threshold>
+          <label for="moderate-threshold">Moderate risk minimum</label>
+          <input id="moderate-threshold" name="moderate_threshold" type="number" min="0" max="0.99" step="0.01" value="{{ settings.get('risk_moderate_threshold', '0.30') }}" class="w-24 rounded-lg border border-slate-200 px-3 py-2" />
+          <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-white">Save</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 class="text-xl font-semibold text-slate-900">System information</h2>
+      <div class="mt-4 space-y-4 text-sm text-slate-600">
+        <div>Build version: backend-ready-core-1.0</div>
+        <div>Model status: available locally; not institution-validated</div>
+        <div>Environment: {{ config.get('APP_ENV', 'development') }}</div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

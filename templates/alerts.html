@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Alerts{% endblock %}
+{% block page_title %}Alerts{% endblock %}
+
+{% block content %}
+  <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <div class="mb-4 flex flex-wrap gap-3">
+      <input data-table-search="alerts-table" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm" placeholder="Search alerts" />
+    </div>
+
+    <div class="overflow-x-auto">
+      <table id="alerts-table" class="min-w-full divide-y divide-slate-200 text-left text-sm">
+        <thead class="bg-slate-50 text-slate-600">
+          <tr>
+            <th class="px-4 py-3 font-medium">Student</th>
+            <th class="px-4 py-3 font-medium">Priority</th>
+            <th class="px-4 py-3 font-medium">Status</th>
+            <th class="px-4 py-3 font-medium">Programme</th>
+            <th class="px-4 py-3 font-medium">Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for alert in alerts %}
+            <tr>
+              <td class="px-4 py-3">{{ alert.student_number }}</td>
+              <td class="px-4 py-3"><span class="rounded-full px-2 py-1 text-[10px] font-semibold {% if alert.priority == 'High' %}bg-red-100 text-red-700{% elif alert.priority == 'Medium' %}bg-amber-100 text-amber-700{% else %}bg-emerald-100 text-emerald-700{% endif %}">{{ alert.priority }}</span></td>
+              <td class="px-4 py-3">
+                <select data-alert-status="{{ alert.id }}" class="rounded-lg border border-slate-200 px-2 py-1">
+                  {% for status in ['Open', 'In Review', 'Resolved', 'Closed'] %}
+                    <option value="{{ status }}" {% if alert.review_status == status %}selected{% endif %}>{{ status }}</option>
+                  {% endfor %}
+                </select>
+              </td>
+              <td class="px-4 py-3">{{ alert.programme }}</td>
+              <td class="px-4 py-3">{{ alert.date }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

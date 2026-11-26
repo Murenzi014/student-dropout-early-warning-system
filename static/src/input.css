@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy-900: #0f172a;
+  --blue-600: #2563eb;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f8fafc;
+}
+
+input:focus,
+select:focus,
+button:focus {
+  outline: 2px solid rgba(37, 99, 235, 0.5);
+  outline-offset: 2px;
+}
+
+.card-surface {
+  @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+}

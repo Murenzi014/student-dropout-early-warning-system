@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Interventions{% endblock %}
+{% block page_title %}Interventions{% endblock %}
+
+{% block content %}
+  <div class="mb-6 flex justify-between items-center rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <h2 class="text-lg font-semibold text-slate-900">Intervention register</h2>
+    <form class="flex flex-wrap gap-2" data-create-intervention>
+      <input name="student_number" required placeholder="Student number" class="rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+      <input name="assigned_to" required placeholder="Assigned to" class="rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+      <input name="type" required placeholder="Intervention type" class="rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+      <input name="start_date" type="date" required class="rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+      <input name="follow_up_date" type="date" class="rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+      <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white">Add intervention</button>
+    </form>
+  </div>
+
+  <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <table id="interventions-table" class="min-w-full divide-y divide-slate-200 text-left text-sm">
+      <thead class="bg-slate-50 text-slate-600">
+        <tr>
+          <th class="px-4 py-3 font-medium">Student</th>
+          <th class="px-4 py-3 font-medium">Assigned to</th>
+          <th class="px-4 py-3 font-medium">Type</th>
+          <th class="px-4 py-3 font-medium">Status</th>
+          <th class="px-4 py-3 font-medium">Start</th>
+          <th class="px-4 py-3 font-medium">Follow-up</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for intervention in interventions %}
+          <tr>
+            <td class="px-4 py-3">{{ intervention.student_number }}</td>
+            <td class="px-4 py-3">{{ intervention.assigned_to }}</td>
+            <td class="px-4 py-3">{{ intervention.type }}</td>
+            <td class="px-4 py-3">
+              <select data-intervention-status="{{ intervention.id }}" class="rounded-lg border border-slate-200 px-2 py-1">
+                {% for status in ['Planned', 'In Progress', 'Completed', 'Follow-up Required'] %}
+                  <option value="{{ status }}" {% if intervention.status == status %}selected{% endif %}>{{ status }}</option>
+                {% endfor %}
+              </select>
+            </td>
+            <td class="px-4 py-3">{{ intervention.start_date }}</td>
+            <td class="px-4 py-3">{{ intervention.follow_up_date }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

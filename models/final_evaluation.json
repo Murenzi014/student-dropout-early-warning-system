@@ -1,0 +1,52 @@
+{
+  "model": "Logistic Regression",
+  "threshold": 0.55,
+  "test_records": 885,
+  "accuracy": 0.8711864406779661,
+  "dropout_precision": 0.8057553956834532,
+  "dropout_recall": 0.7887323943661971,
+  "dropout_f1": 0.797153024911032,
+  "roc_auc": 0.908521009584964,
+  "true_negatives": 547,
+  "false_positives": 54,
+  "false_negatives": 60,
+  "true_positives": 224,
+  "confusion_matrix": [
+    [
+      547,
+      54
+    ],
+    [
+      60,
+      224
+    ]
+  ],
+  "classification_report": {
+    "Not recorded as dropout": {
+      "precision": 0.9011532125205931,
+      "recall": 0.9101497504159733,
+      "f1-score": 0.9056291390728477,
+      "support": 601.0
+    },
+    "Dropout": {
+      "precision": 0.8057553956834532,
+      "recall": 0.7887323943661971,
+      "f1-score": 0.797153024911032,
+      "support": 284.0
+    },
+    "accuracy": 0.8711864406779661,
+    "macro avg": {
+      "precision": 0.8534543041020232,
+      "recall": 0.8494410723910852,
+      "f1-score": 0.8513910819919399,
+      "support": 885.0
+    },
+    "weighted avg": {
+      "precision": 0.8705396758180534,
+      "recall": 0.8711864406779661,
+      "f1-score": 0.8708187250367396,
+      "support": 885.0
+    }
+  },
+  "note": "The threshold was selected on validation data. These results evaluate that threshold on the reserved test set. The model was fitted on the training subset."
+}

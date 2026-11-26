@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Profile{% endblock %}
+{% block page_title %}Profile{% endblock %}
+
+{% block content %}
+  <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 class="text-xl font-semibold text-slate-900">Profile details</h2>
+      <div class="mt-4 space-y-4 text-sm text-slate-600">
+        <div><span class="font-medium text-slate-800">Name:</span> {{ current_user.full_name }}</div>
+        <div><span class="font-medium text-slate-800">Email:</span> {{ current_user.email }}</div>
+        <div><span class="font-medium text-slate-800">Role:</span> {{ current_user.role }}</div>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 class="text-xl font-semibold text-slate-900">Password and preferences</h2>
+      <form class="mt-4 space-y-3" data-change-password>
+        <input name="current_password" type="password" required autocomplete="current-password" placeholder="Current password" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+        <input name="new_password" type="password" required minlength="12" autocomplete="new-password" placeholder="New password (12+ characters)" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+        <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white">Change password</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

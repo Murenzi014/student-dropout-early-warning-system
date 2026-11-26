@@ -1,0 +1,83 @@
+{
+  "model": "Logistic Regression",
+  "random_state": 42,
+  "test_size": 0.2,
+  "records": 4424,
+  "training_records": 3539,
+  "testing_records": 885,
+  "accuracy": 0.8576271186440678,
+  "roc_auc": 0.9125108387429401,
+  "confusion_matrix_labels": [
+    "Not recorded as dropout",
+    "Dropout"
+  ],
+  "confusion_matrix": [
+    [
+      529,
+      72
+    ],
+    [
+      54,
+      230
+    ]
+  ],
+  "classification_report": {
+    "Not recorded as dropout": {
+      "precision": 0.9073756432246999,
+      "recall": 0.8801996672212978,
+      "f1-score": 0.893581081081081,
+      "support": 601.0
+    },
+    "Dropout": {
+      "precision": 0.7615894039735099,
+      "recall": 0.8098591549295775,
+      "f1-score": 0.7849829351535836,
+      "support": 284.0
+    },
+    "accuracy": 0.8576271186440678,
+    "macro avg": {
+      "precision": 0.8344825235991049,
+      "recall": 0.8450294110754377,
+      "f1-score": 0.8392820081173323,
+      "support": 885.0
+    },
+    "weighted avg": {
+      "precision": 0.8605922624932445,
+      "recall": 0.8576271186440678,
+      "f1-score": 0.8587315065687542,
+      "support": 885.0
+    }
+  },
+  "feature_columns": [
+    "Marital status",
+    "Application mode",
+    "Application order",
+    "Course",
+    "Daytime/evening attendance",
+    "Previous qualification",
+    "Previous qualification (grade)",
+    "Nacionality",
+    "Mother's qualification",
+    "Father's qualification",
+    "Mother's occupation",
+    "Father's occupation",
+    "Admission grade",
+    "Displaced",
+    "Educational special needs",
+    "Debtor",
+    "Tuition fees up to date",
+    "Gender",
+    "Scholarship holder",
+    "Age at enrollment",
+    "International",
+    "Curricular units 1st sem (credited)",
+    "Curricular units 1st sem (enrolled)",
+    "Curricular units 1st sem (evaluations)",
+    "Curricular units 1st sem (approved)",
+    "Curricular units 1st sem (grade)",
+    "Curricular units 1st sem (without evaluations)",
+    "Unemployment rate",
+    "Inflation rate",
+    "GDP"
+  ]
+}

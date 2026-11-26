@@ -1,0 +1,79 @@
+{
+  "model": "Random Forest",
+  "accuracy": 0.8497175141242937,
+  "dropout_precision": 0.7827715355805244,
+  "dropout_recall": 0.7359154929577465,
+  "dropout_f1": 0.7586206896551724,
+  "roc_auc": 0.9040478310796561,
+  "confusion_matrix": [
+    [
+      543,
+      58
+    ],
+    [
+      75,
+      209
+    ]
+  ],
+  "classification_report": {
+    "Not recorded as dropout": {
+      "precision": 0.8786407766990292,
+      "recall": 0.9034941763727121,
+      "f1-score": 0.8908941755537325,
+      "support": 601.0
+    },
+    "Dropout": {
+      "precision": 0.7827715355805244,
+      "recall": 0.7359154929577465,
+      "f1-score": 0.7586206896551724,
+      "support": 284.0
+    },
+    "accuracy": 0.8497175141242937,
+    "macro avg": {
+      "precision": 0.8307061561397768,
+      "recall": 0.8197048346652294,
+      "f1-score": 0.8247574326044524,
+      "support": 885.0
+    },
+    "weighted avg": {
+      "precision": 0.8478759580802095,
+      "recall": 0.8497175141242937,
+      "f1-score": 0.8484470908134035,
+      "support": 885.0
+    }
+  },
+  "feature_columns": [
+    "Marital status",
+    "Application mode",
+    "Application order",
+    "Course",
+    "Daytime/evening attendance",
+    "Previous qualification",
+    "Previous qualification (grade)",
+    "Nacionality",
+    "Mother's qualification",
+    "Father's qualification",
+    "Mother's occupation",
+    "Father's occupation",
+    "Admission grade",
+    "Displaced",
+    "Educational special needs",
+    "Debtor",
+    "Tuition fees up to date",
+    "Gender",
+    "Scholarship holder",
+    "Age at enrollment",
+    "International",
+    "Curricular units 1st sem (credited)",
+    "Curricular units 1st sem (enrolled)",
+    "Curricular units 1st sem (evaluations)",
+    "Curricular units 1st sem (approved)",
+    "Curricular units 1st sem (grade)",
+    "Curricular units 1st sem (without evaluations)",
+    "Unemployment rate",
+    "Inflation rate",
+    "GDP"
+  ],
+  "random_state": 42,
+  "test_size": 0.2
+}

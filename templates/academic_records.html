@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Academic Records{% endblock %}
+{% block page_title %}Academic Records{% endblock %}
+
+{% block content %}
+  <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <div class="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      <div class="flex flex-wrap gap-3">
+        <input data-table-search="records-table" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm" placeholder="Search student" />
+      </div>
+      {% if current_user.role in ['Administrator', 'Registrar'] %}
+      <form class="flex flex-wrap gap-2" data-create-record>
+        <input name="student_number" required placeholder="Student number" class="rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+        <input name="academic_period" required placeholder="Academic period" class="rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+        <input name="gpa" type="number" min="0" max="4" step="0.01" required placeholder="GPA" class="w-20 rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+        <input name="credits_earned" type="number" min="0" required placeholder="Credits" class="w-24 rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+        <input name="failed_courses" type="number" min="0" required placeholder="Failed courses" class="w-28 rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+        <input name="attendance_rate" type="number" min="0" max="100" step="0.1" required placeholder="Attendance %" class="w-28 rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+        <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white">Save record</button>
+      </form>
+      {% endif %}
+    </div>
+
+    <div class="overflow-x-auto">
+      <table id="records-table" class="min-w-full divide-y divide-slate-200 text-left text-sm">
+        <thead class="bg-slate-50 text-slate-600">
+          <tr>
+            <th class="px-4 py-3 font-medium">Student</th>
+            <th class="px-4 py-3 font-medium">Period</th>
+            <th class="px-4 py-3 font-medium">GPA</th>
+            <th class="px-4 py-3 font-medium">Credits earned</th>
+            <th class="px-4 py-3 font-medium">Failed courses</th>
+            <th class="px-4 py-3 font-medium">Attendance</th>
+            <th class="px-4 py-3 font-medium">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          {% for record in records %}
+            <tr>
+              <td class="px-4 py-3">{{ record.student_number }}</td>
+              <td class="px-4 py-3">{{ record.academic_period }}</td>
+              <td class="px-4 py-3">{{ record.gpa }}</td>
+              <td class="px-4 py-3">{{ record.credits_earned }}</td>
+              <td class="px-4 py-3">{{ record.failed_courses }}</td>
+              <td class="px-4 py-3">{{ record.attendance_rate }}%</td>
+              <td class="px-4 py-3"><span class="rounded-full bg-amber-100 px-2 py-1 text-[10px] font-semibold text-amber-700">{{ record.status }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

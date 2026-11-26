@@ -1,0 +1,10 @@
+.venv_broken/
+.venv/
+venv/
+__pycache__/
+
+.env
+node_modules/
+*.db
+*.log
+.vscode/

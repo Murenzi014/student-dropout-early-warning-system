@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
+    <title>{% block title %}Student Dropout EWS{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dist/output.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body class="min-h-screen bg-slate-100 text-slate-800 antialiased">
+    <div class="flex min-h-screen">
+      <aside class="hidden w-72 flex-col border-r border-slate-200 bg-slate-950 text-slate-100 lg:flex">
+        <div class="flex items-center gap-3 border-b border-slate-800 px-6 py-5">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 font-bold text-white">SD</div>
+          <div>
+            <div class="text-lg font-semibold">Student Dropout EWS</div>
+            <div class="text-xs text-slate-400">University early-warning</div>
+          </div>
+        </div>
+
+        <nav class="flex-1 space-y-1 px-4 py-5">
+          {% set nav_items = [
+            ('Dashboard', url_for('dashboard.index')),
+            ('Students', url_for('students.list_students')),
+            ('Academic Records', url_for('academic_records.index')),
+            ('Predictions', url_for('predictions.index')),
+            ('Alerts', url_for('alerts.index')),
+            ('Interventions', url_for('interventions.index')),
+            ('Reports', url_for('reports.index')),
+            ('Profile', url_for('settings.profile')),
+            ('User Management', url_for('users.index')) if current_user.is_authenticated and current_user.role == 'Administrator' else none,
+            ('Settings', url_for('settings.index')) if current_user.is_authenticated and current_user.role == 'Administrator' else none
+          ] %}
+
+          {% for item in nav_items %}
+            {% if item %}
+            {% set label, href = item %}
+            <a href="{{ href }}" class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition hover:bg-slate-800 {% if request.path.startswith(href) or (href == url_for('dashboard.index') and request.path == '/') %}bg-blue-600/20 text-white{% else %}text-slate-300{% endif %}">
+              <span class="inline-flex h-5 w-5 items-center justify-center text-xs">•</span>
+              {{ label }}
+            </a>
+            {% endif %}
+          {% endfor %}
+        </nav>
+      </aside>
+
+      <div class="flex-1">
+        <header class="border-b border-slate-200 bg-white px-6 py-4 shadow-sm">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-medium uppercase tracking-[0.2em] text-blue-600">Operational dashboard</p>
+              <h1 class="text-2xl font-semibold text-slate-900">{% block page_title %}Overview{% endblock %}</h1>
+            </div>
+            <div class="flex items-center gap-3">
+              <form action="{{ url_for('students.list_students') }}" method="get" class="hidden items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 md:flex">
+                <input name="q" value="{{ request.args.get('q', '') }}" class="w-48 bg-transparent text-sm outline-none" placeholder="Search students" aria-label="Search students" />
+                <button type="submit" class="text-sm font-medium text-blue-700">Search</button>
+              </form>
+              <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
+                <div class="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 font-semibold text-blue-700">SU</div>
+                <div class="text-left">
+                  <div class="text-sm font-semibold text-slate-800">{{ current_user.full_name if current_user.is_authenticated else 'Sign in required' }}</div>
+                  <div class="text-xs text-slate-500">{{ current_user.role if current_user.is_authenticated else '' }}</div>
+                </div>
+              </div>
+              {% if current_user.is_authenticated %}
+              <form action="{{ url_for('auth.logout') }}" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <button type="submit" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Logout</button>
+              </form>
+              {% endif %}
+            </div>
+          </div>
+        </header>
+
+        <main class="p-6">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              <div class="mb-6 space-y-2">
+                {% for category, message in messages %}
+                  <div class="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-800">
+                    {{ message }}
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endwith %}
+          {% block content %}{% endblock %}
+        </main>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}" type="module"></script>
+  </body>
+</html>

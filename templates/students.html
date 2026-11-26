@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Students{% endblock %}
+{% block page_title %}Students{% endblock %}
+
+{% block content %}
+  <div class="mb-6 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:flex-row md:items-center md:justify-between">
+    <div class="flex flex-wrap gap-3">
+      <input data-table-search="students-table" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm" placeholder="Search by student number" />
+    </div>
+    {% if current_user.role in ['Administrator', 'Registrar'] %}
+    <form class="flex flex-wrap gap-2" data-create-student>
+      <input name="student_number" required placeholder="Student number" class="rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+      <input name="name" required placeholder="Full name" class="rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+      <input name="programme" required placeholder="Programme" class="rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+      <input name="study_year" type="number" min="1" max="12" required placeholder="Year" class="w-20 rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+      <input name="gpa" type="number" min="0" max="4" step="0.01" placeholder="GPA" class="w-24 rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+      <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white">Add student</button>
+    </form>
+    {% endif %}
+  </div>
+
+  <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <table id="students-table" class="min-w-full divide-y divide-slate-200 text-left text-sm">
+      <thead class="bg-slate-50 text-slate-600">
+        <tr>
+          <th class="px-4 py-3 font-medium">Student</th>
+          <th class="px-4 py-3 font-medium">Programme</th>
+          <th class="px-4 py-3 font-medium">Year</th>
+          <th class="px-4 py-3 font-medium">Risk</th>
+          <th class="px-4 py-3 font-medium">GPA</th>
+          <th class="px-4 py-3 font-medium">Status</th>
+          <th class="px-4 py-3 font-medium">Action</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        {% for student in students %}
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-3">
+              <div class="font-medium text-slate-800">{{ student.name }}</div>
+              <div class="text-xs text-slate-500">{{ student.student_number }}</div>
+            </td>
+            <td class="px-4 py-3">{{ student.programme }}</td>
+            <td class="px-4 py-3">{{ student.study_year }}</td>
+            <td class="px-4 py-3">
+              <span class="rounded-full px-2 py-1 text-[10px] font-semibold {% if student.risk_category == 'High' %}bg-red-100 text-red-700{% elif student.risk_category == 'Moderate' %}bg-amber-100 text-amber-700{% else %}bg-emerald-100 text-emerald-700{% endif %}">{{ student.risk_category }}</span>
+            </td>
+            <td class="px-4 py-3">{{ student.gpa }}</td>
+            <td class="px-4 py-3">{{ student.status }}</td>
+            <td class="px-4 py-3">
+              <a href="{{ url_for('students.student_detail', student_id=student.id) }}" class="text-blue-600">View</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

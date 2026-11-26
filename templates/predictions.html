@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Predictions{% endblock %}
+{% block page_title %}Predictions{% endblock %}
+
+{% block content %}
+  <div class="mb-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <div class="flex gap-3">
+      <input data-table-search="predictions-table" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm" placeholder="Search prediction" />
+    </div>
+    {% if contract %}
+    <details class="mt-4">
+      <summary class="cursor-pointer text-sm font-semibold text-blue-700">Request prediction</summary>
+      <form class="mt-4 space-y-4" data-create-prediction>
+        <label class="block text-sm font-medium">Student number
+          <input name="student_id" required class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2" />
+        </label>
+        <p class="text-sm text-slate-600">Enter the validated model input values. All {{ contract.feature_columns|length }} features are required.</p>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {% for feature in contract.feature_columns %}
+          <label class="text-xs font-medium text-slate-700">{{ feature }}
+            <input name="feature__{{ feature }}" type="number" step="any" required class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+          </label>
+          {% endfor %}
+        </div>
+        <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white">Run prediction</button>
+      </form>
+    </details>
+    {% else %}
+    <p class="mt-4 text-sm text-amber-700">Model artifact unavailable. Prediction requests are disabled.</p>
+    {% endif %}
+  </div>
+
+  <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <table id="predictions-table" class="min-w-full divide-y divide-slate-200 text-left text-sm">
+      <thead class="bg-slate-50 text-slate-600">
+        <tr>
+          <th class="px-4 py-3 font-medium">Student</th>
+          <th class="px-4 py-3 font-medium">Probability</th>
+          <th class="px-4 py-3 font-medium">Risk</th>
+          <th class="px-4 py-3 font-medium">Model</th>
+          <th class="px-4 py-3 font-medium">Timestamp</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for prediction in predictions %}
+          <tr>
+            <td class="px-4 py-3">{{ prediction.student_number }}</td>
+            <td class="px-4 py-3">{{ "%.1f"|format(prediction.probability * 100) }}%</td>
+            <td class="px-4 py-3"><span class="rounded-full px-2 py-1 text-[10px] font-semibold {% if prediction.risk_level == 'High' %}bg-red-100 text-red-700{% elif prediction.risk_level == 'Moderate' %}bg-amber-100 text-amber-700{% else %}bg-emerald-100 text-emerald-700{% endif %}">{{ prediction.risk_level }}</span></td>
+            <td class="px-4 py-3">{{ prediction.model_version }}</td>
+            <td class="px-4 py-3">{{ prediction.prediction_timestamp }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
